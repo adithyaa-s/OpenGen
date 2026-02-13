@@ -1,0 +1,53 @@
+[project]
+name = "opengen-v1"
+version = "0.1.0"
+description = "Agentic RAG code generation from scraped documentation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # ── Vector DB ──────────────────────────────────────────────────────────────
+    # pymilvus 2.4.x + milvus-lite 2.4.x is the ONLY combo that:
+    #   • supports local .db file URI
+    #   • works with llama-index-vector-stores-milvus <0.8.3
+    # DO NOT let uv upgrade these — 2.5+ breaks milvus-lite local connections.
+    "pymilvus[milvus-lite]>=2.4.2,<2.5.0",
+    "milvus-lite>=2.4.2,<2.5.0",
+    "setuptools>=70.0.0",          # provides pkg_resources used by milvus-lite
+
+    # ── LlamaIndex ─────────────────────────────────────────────────────────────
+    # vector-stores-milvus 0.3–0.8.2 needs llama-index-core 0.12.x
+    # 0.8.3+ requires pymilvus>=2.5 which breaks local file connections
+    "llama-index>=0.12.0,<0.13.0",
+    "llama-index-vector-stores-milvus>=0.3.0,<0.8.3",
+    "llama-index-embeddings-huggingface>=0.5.0,<0.6.0",
+
+    # ── LLM Providers ──────────────────────────────────────────────────────────
+    "google-genai>=1.0.0",
+    "ollama>=0.1.6",
+
+    # ── Scraping ───────────────────────────────────────────────────────────────
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.1.0",
+    "html2text>=2020.1.16",
+    "markdownify>=0.11.6",
+
+    # ── Embeddings ─────────────────────────────────────────────────────────────
+    "sentence-transformers>=2.3.1,<4.0.0",
+
+    # ── Utilities ──────────────────────────────────────────────────────────────
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "tenacity>=8.2.0",
+    "loguru>=0.7.0",
+]
+
+[tool.uv]
+# Prevent uv from upgrading these packages past their working versions
+constraint-dependencies = [
+    "pymilvus<2.5.0",
+    "milvus-lite<2.5.0",
+    "llama-index-vector-stores-milvus<0.8.3",
+    "llama-index-core<0.13.0",
+]

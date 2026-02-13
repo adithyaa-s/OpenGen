@@ -1,0 +1,46 @@
+# ── Core ──────────────────────────────────────────────────────────────────────
+# llama-index 0.12.x pins llama-index-core to 0.12.x
+llama-index>=0.12.0,<0.13.0
+
+# llama-index-embeddings-huggingface 0.3.x needs core <0.12 → incompatible
+# 0.4.x doesn't exist on PyPI (version gap)
+# >=0.5.0 is the first version compatible with core 0.12.x
+llama-index-embeddings-huggingface>=0.5.0
+
+# ── Vector DB — Milvus Lite ────────────────────────────────────────────────────
+# 0.3.0–0.8.2 is the only range that satisfies BOTH:
+#   • llama-index-core >=0.12,<0.13
+#   • pymilvus <2.5 (milvus_lite still works)
+# 0.8.3+ requires pymilvus>=2.5 which breaks local file connections.
+# [milvus_lite] extra is required — bare pymilvus won't connect to a .db file.
+# setuptools ships pkg_resources which milvus-lite imports at startup.
+# NEVER set MILVUS_URI env var — pymilvus reads it at import time.
+pymilvus[milvus_lite]>=2.4.2,<2.5.0
+setuptools
+llama-index-vector-stores-milvus>=0.3.0,<0.8.3
+
+# ── LLM Providers ─────────────────────────────────────────────────────────────
+# google.generativeai is fully deprecated — use google-genai
+google-genai>=1.0.0
+ollama>=0.1.6
+
+# ── Web Scraping ──────────────────────────────────────────────────────────────
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.1.0
+
+# ── HTML / Markdown ───────────────────────────────────────────────────────────
+html2text>=2020.1.16
+markdownify>=0.11.6
+
+# ── Embeddings ────────────────────────────────────────────────────────────────
+sentence-transformers>=2.3.1
+
+# ── Utilities ─────────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+tenacity>=8.2.0
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+loguru>=0.7.0
